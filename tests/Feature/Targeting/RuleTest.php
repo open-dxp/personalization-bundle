@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace OpenDxp\Bundle\PersonalizationBundle\Tests\Feature\Targeting;
 
+use __PHP_Incomplete_Class;
 use OpenDxp\Bundle\PersonalizationBundle\Model\Tool\Targeting\Rule;
 use stdClass;
 
@@ -27,7 +28,7 @@ it('unserializes no object from the stored conditions and actions of a rule', fu
     $stored = Rule::getById($rule->getId());
 
     expect($stored->getConditions()[0]['value'])
-        ->not->toBeInstanceOf(stdClass::class)
+        ->toBeInstanceOf(__PHP_Incomplete_Class::class)
         ->and($stored->getActions()[0]['code'])
-        ->not->toBeInstanceOf(stdClass::class);
+        ->toBeInstanceOf(__PHP_Incomplete_Class::class);
 });

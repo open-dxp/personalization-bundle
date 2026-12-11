@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.1.1
+- [BUGFIX] Targeting rules read stored conditions and actions as arrays only
 - [CHORE] Check dependencies, code and commits for security issues
 
 ## 1.1.0

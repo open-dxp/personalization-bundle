@@ -39,8 +39,12 @@ class Dao extends Model\Dao\AbstractDao
         $data = $this->db->fetchAssociative('SELECT * FROM targeting_rules WHERE id = ?', [$this->model->getId()]);
 
         if (!empty($data['id'])) {
-            $data['conditions'] = (isset($data['conditions']) ? Serialize::unserialize($data['conditions']) : []);
-            $data['actions'] = (isset($data['actions']) ? Serialize::unserialize($data['actions']) : []);
+            $data['conditions'] = isset($data['conditions'])
+                ? Serialize::unserialize($data['conditions'], ['allowed_classes' => false])
+                : [];
+            $data['actions'] = isset($data['actions'])
+                ? Serialize::unserialize($data['actions'], ['allowed_classes' => false])
+                : [];
 
             $this->assignVariablesToModel($data);
         } else {
